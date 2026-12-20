@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDUVERSE 2026 - Online Learning</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+body{
+ background:#f5f6ff;
+ color:#202344;
+ transition:.3s;
+}
+header{
+ background:linear-gradient(120deg,#5146e5,#8b5cf6);
+ color:white;
+ padding:20px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
+.logo{
+ font-size:25px;
+ font-weight:900;
+}
+.logo span{color:#ffe66d}
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:0 10px;
+ font-weight:bold;
+ font-size:14px;
+}
+nav a:hover{color:#ffe66d}
+.hero{
+ margin:25px auto;
+ width:90%;
+ padding:45px 30px;
+ border-radius:25px;
+ background:linear-gradient(120deg,#252d73,#6554e8);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:25px;
+}
+.hero h1{
+ font-size:38px;
+ line-height:1.3;
+}
+.hero p{
+ margin:15px 0;
+ color:#e1e2ff;
+ line-height:1.6;
+}
+.btn{
+ background:#ffcf5c;
+ color:#25234b;
+ border:none;
+ padding:13px 23px;
+ border-radius:10px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.hero-icon{font-size:100px}
+.section{
+ width:90%;
+ margin:35px auto;
+}
+.section-title{
+ font-size:25px;
+ margin-bottom:20px;
+}
+.search{
+ width:100%;
+ padding:15px;
+ border:1px solid #ddd;
+ border-radius:12px;
+ font-size:16px;
+ outline:none;
+ margin-bottom:20px;
+}
+.class-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+ gap:15px;
+}
+.class-card{
+ background:white;
+ padding:23px 10px;
+ text-align:center;
+ border-radius:16px;
+ box-shadow:0 5px 20px #24245b12;
+ cursor:pointer;
+ border:2px solid transparent;
+ transition:.2s;
+}
+.class-card:hover{
+ transform:translateY(-5px);
+ border-color:#6554e8;
+}
+.class-card .number{
+ font-size:30px;
+ font-weight:900;
+ color:#6253e9;
+}
+.class-card p{
+ margin-top:8px;
+ font-weight:bold;
+}
+.subject-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:15px;
+}
+.subject{
+ padding:22px;
+ border-radius:16px;
+ background:white;
+ box-shadow:0 5px 20px #24245b12;
+ cursor:pointer;
+}
+.subject .emoji{font-size:35px}
+.subject h3{margin:12px 0 5px}
+.subject p{color:#777;font-size:13px}
+.subject:hover{outline:2px solid #6554e8}
+.panel{
+ background:white;
+ padding:25px;
+ border-radius:18px;
+ box-shadow:0 5px 20px #24245b12;
+ margin-top:20px;
+}
+.chapter{
+ padding:15px;
+ background:#f3f2ff;
+ border-radius:10px;
+ margin:10px 0;
+ cursor:pointer;
+}
+.chapter:hover{background:#e4e0ff}
+footer{
+ background:#20234e;
+ color:white;
+ text-align:center;
+ padding:30px 15px;
+ margin-top:50px;
+ line-height:2;
+}
+.hidden{display:none}
+#themeBtn{
+ border:1px solid white;
+ background:transparent;
+ color:white;
+ padding:9px 13px;
+ border-radius:8px;
+ cursor:pointer;
+}
+.quiz-option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:13px;
+ margin:10px 0;
+ background:#f0efff;
+ border:1px solid #ddd;
+ border-radius:9px;
+ cursor:pointer;
+}
+.quiz-option:hover{background:#dedaff}
+.dark{
+ background:#15162b;
+ color:white;
+}
+.dark .class-card,
+.dark .subject,
+.dark .panel{
+ background:#252744;
+ color:white;
+}
+.dark .chapter,
+.dark .quiz-option{
+ background:#343657;
+ color:white;
+}
+.dark .search{
+ background:#252744;
+ color:white;
+ border-color:#555;
+}
+@media(max-width:600px){
+ header{justify-content:center;text-align:center}
+ nav{line-height:2.5}
+ .hero{padding:30px 20px}
+ .hero h1{font-size:29px}
+ .hero-icon{font-size:65px}
+ .section-title{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">EDU<span>VERSE</span> 2026</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#classes">Classes</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#test">Test</a>
+ </nav>
+ <button id="themeBtn" onclick="toggleTheme()">🌙 Theme</button>
+</header>
+
+<section class="hero" id="home">
+ <div>
+  <h1>Welcome to<br>Smart Learning!</h1>
+  <p>Class 1 to 12 Complete Learning Platform.<br>
+  Learn, Practice and Achieve Your Dreams.</p>
+  <button class="btn" onclick="goClasses()">Start Learning →</button>
+ </div>
+ <div class="hero-icon">🎓📚</div>
+</section>
+
+<section class="section" id="classes">
+ <h2 class="section-title">📚 Choose Your Class</h2>
+ <input class="search" id="search" type="search"
+ placeholder="🔍 Search Class 1 to 12..."
+ oninput="searchClasses()">
+ <div class="class-grid" id="classGrid"></div>
+</section>
+
+<section class="section" id="subjects">
+ <h2 class="section-title">📖 All Subjects</h2>
+ <div class="subject-grid">
+  <div class="subject" onclick="openSubject('Mathematics')">
+   <div class="emoji">📐</div>
+   <h3>Mathematics</h3>
+   <p>Learn Maths</p>
+  </div>
+  <div class="subject" onclick="openSubject('Science')">
+   <div class="emoji">🔬</div>
+   <h3>Science</h3>
+   <p>Physics, Chemistry, Biology</p>
+  </div>
+  <div class="subject" onclick="openSubject('English')">
+   <div class="emoji">🔤</div>
+   <h3>English</h3>
+   <p>Grammar and Literature</p>
+  </div>
+  <div class="subject" onclick="openSubject('Hindi')">
+   <div class="emoji">📕</div>
+   <h3>Hindi</h3>
+   <p>Hindi Learning</p>
+  </div>
+  <div class="subject" onclick="openSubject('Social Science')">
+   <div class="emoji">🌍</div>
+   <h3>Social Science</h3>
+   <p>History, Geography, Civics</p>
+  </div>
+  <div class="subject" onclick="openSubject('Computer')">
+   <div class="emoji">💻</div>
+   <h3>Computer</h3>
+   <p>Technology and Coding</p>
+  </div>
+ </div>
+</section>
+
+<section class="section hidden" id="learning">
+ <div class="panel">
+  <h2 id="selectedClass">Class 1</h2>
+  <h3 style="margin:15px 0">Select Your Subject</h3>
+  <div id="chapterList"></div>
+  <button class="btn" onclick="closeLearning()">← Back</button>
+ </div>
+</section>
+
+<section class="section" id="test">
+ <h2 class="section-title">📝 Online Practice Test</h2>
+ <div class="panel">
+  <h3>Mathematics - Sample Quiz</h3>
+  <p style="margin:15px 0">Question 1: What is 12 × 5?</p>
+  <div id="quizOptions">
+   <button class="quiz-option" onclick="answer(40)">A. 40</button>
+   <button class="quiz-option" onclick="answer(60)">B. 60</button>
+   <button class="quiz-option" onclick="answer(50)">C. 50</button>
+   <button class="quiz-option" onclick="answer(70)">D. 70</button>
+  </div>
+  <h3 id="result"></h3>
+ </div>
+</section>
+
+<footer>
+ <h2>🎓 EDUVERSE 2026</h2>
+ <p>Education for Everyone | Class 1 to 12</p>
+ <p>Learn Today, Lead Tomorrow.</p>
+ <p>© 2026 EDUVERSE. All Rights Reserved.</p>
+</footer>
+
+<script>
+let selectedClass = 1;
+
+const classes = Array.from(
+ {length:12},
+ (_,i)=>i+1
+);
+
+const classGrid = document.getElementById("classGrid");
+
+function showClasses(list=classes){
+ classGrid.innerHTML="";
+ list.forEach(n=>{
+  classGrid.innerHTML += `
+   <div class="class-card" onclick="selectClass(${n})">
+    <div class="number">${n}</div>
+    <p>Class ${n}</p>
+    <small>Explore Learning →</small>
+   </div>`;
+ });
+}
+showClasses();
+
+function searchClasses(){
+ const value=document.getElementById("search").value.toLowerCase();
+ const filtered=classes.filter(n=>
+  ("class "+n).includes(value) || String(n)===value
+ );
+ showClasses(filtered);
+}
+
+function goClasses(){
+ document.getElementById("classes").scrollIntoView({
+  behavior:"smooth"
+ });
+}
+
+const subjects=[
+ "Mathematics","Science","English",
+ "Hindi","Social Science","Computer"
+];
+
+const chapters={
+ Mathematics:[
+ "Number System","Addition and Subtraction",
+ "Multiplication and Division","Fractions",
+ "Algebra","Geometry","Mensuration"
+ ],
+ Science:[
+ "Living Things","Plants and Animals",
+ "Matter","Force and Motion","Light",
+ "Electricity","Environment"
+ ],
+ English:[
+ "Grammar","Nouns","Pronouns",
+ "Tenses","Verbs","Reading Comprehension",
+ "Writing Skills"
+ ],
+ Hindi:[
+ "व्याकरण","संज्ञा","सर्वनाम",
+ "क्रिया","विलोम शब्द","निबंध"
+ ],
+ "Social Science":[
+ "History","Geography","Civics",
+ "Environment","Our Society"
+ ],
+ Computer:[
+ "Computer Basics","Keyboard",
+ "Internet","HTML","Coding"
+ ]
+};
+
+function selectClass(n){
+ selectedClass=n;
+ document.getElementById("selectedClass").innerText=
+ "Class "+n+" - Choose Subject";
+
+ const learning=document.getElementById("learning");
+ learning.classList.remove("hidden");
+
+ const list=document.getElementById("chapterList");
+ list.innerHTML="";
+
+ subjects.forEach(subject=>{
+  const box=document.createElement("div");
+  box.className="chapter";
+  box.innerHTML="<strong>📘 "+subject+"</strong>";
+  box.onclick=()=>openSubject(subject);
+  list.appendChild(box);
+ });
+
+ learning.scrollIntoView({behavior:"smooth"});
+}
+
+function openSubject(subject){
+ const learning=document.getElementById("learning");
+ learning.classList.remove("hidden");
+
+ document.getElementById("selectedClass").innerText=
+ "Class "+selectedClass+" - "+subject;
+
+ const list=document.getElementById("chapterList");
+ list.innerHTML="<h3>"+subject+" Chapters</h3>";
+
+ (chapters[subject]||[]).forEach((chapter,i)=>{
+  const box=document.createElement("div");
+  box.className="chapter";
+  box.innerHTML="📖 Chapter "+(i+1)+": "+chapter;
+  box.onclick=()=>showChapter(chapter,subject);
+  list.appendChild(box);
+ });
+
+ learning.scrollIntoView({behavior:"smooth"});
+}
+
+function showChapter(chapter,subject){
+ const list=document.getElementById("chapterList");
+ list.innerHTML=`
+  <h3>${chapter}</h3>
+  <p style="margin:15px 0">
+   Welcome to Class ${selectedClass} ${subject}.
+  </p>
+  <p>This is your ${chapter} learning section.</p>
+  <p style="margin:15px 0">
+   यहाँ इस Chapter के Notes, Examples,
+   Exercises और Video Lessons जोड़े जा सकते हैं।
+  </p>
+  <button class="btn" onclick="openSubject('${subject}')">
+   ← Back to Chapters
+  </button>
+ `;
+}
+
+function closeLearning(){
+ document.getElementById("learning").classList.add("hidden");
+}
+
+function answer(value){
+ const result=document.getElementById("result");
+ if(value===60){
+  result.innerHTML="🎉 Correct Answer! Your Score: 100%";
+  result.style.color="green";
+ }else{
+  result.innerHTML="❌ Incorrect! Correct Answer: 60";
+  result.style.color="red";
+ }
+ document.querySelectorAll(".quiz-option").forEach(btn=>{
+  btn.disabled=true;
+ });
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ document.getElementById("themeBtn").innerText=
+ document.body.classList.contains("dark")
+ ?"☀️ Light":"🌙 Theme";
+}
+</script>
+
+</body>
+</html>
